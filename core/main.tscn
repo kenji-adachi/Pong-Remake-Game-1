@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b8055s3munjsq"]
+
+[ext_resource type="Script" uid="uid://bjt8eoqng7vh2" path="res://core/main.gd" id="1_xa854"]
+[ext_resource type="PackedScene" uid="uid://cjd3vluc507fp" path="res://core/PlayArea.tscn" id="1_xiose"]
+[ext_resource type="PackedScene" uid="uid://cyd2uq3aw88kk" path="res://core/NpcPaddle.tscn" id="3_csopv"]
+[ext_resource type="PackedScene" uid="uid://c6fx0i3tyrm21" path="res://core/PlayerPaddle.tscn" id="4_xa854"]
+[ext_resource type="PackedScene" uid="uid://b6un4qijffk7a" path="res://ui/game_ui.tscn" id="5_xa854"]
+[ext_resource type="PackedScene" uid="uid://cqgls4lkbgfbm" path="res://ui/main_menu.tscn" id="6_kagtj"]
+
+[node name="Main" type="Node2D" unique_id=644081853]
+script = ExtResource("1_xa854")
+
+[node name="PlayArea" parent="." unique_id=628043592 instance=ExtResource("1_xiose")]
+
+[node name="NpcPaddle" parent="." unique_id=1911684391 instance=ExtResource("3_csopv")]
+position = Vector2(1133, 274)
+paddleSpeed = 350.0
+
+[node name="NpcPaddleMenuOnly" parent="." unique_id=1802052281 instance=ExtResource("3_csopv")]
+position = Vector2(0, 274)
+
+[node name="PlayerPaddle" parent="." unique_id=1935766929 instance=ExtResource("4_xa854")]
+visible = false
+position = Vector2(1, 274)
+
+[node name="ballSpawnPoint" type="Marker2D" parent="." unique_id=1859992700]
+position = Vector2(577, 347)
+
+[node name="GameUI" parent="." unique_id=74351766 instance=ExtResource("5_xa854")]
+
+[node name="MainMenu" parent="." unique_id=1972777368 instance=ExtResource("6_kagtj")]
+visible = false
+
+[node name="playerPaddleStartPosition" type="Marker2D" parent="." unique_id=1057219526]
+
+[node name="aiPaddleStartPosition" type="Marker2D" parent="." unique_id=1072872885]
+
+[connection signal="aiGoal" from="PlayArea" to="." method="_on_play_area_ai_goal"]
+[connection signal="mouseIn" from="PlayArea" to="." method="_on_play_area_mouse_in"]
+[connection signal="mouseOut" from="PlayArea" to="." method="_on_play_area_mouse_out"]
+[connection signal="playerGoal" from="PlayArea" to="." method="_on_play_area_player_goal"]
+[connection signal="endGameButtonPressed" from="GameUI" to="." method="_on_game_ui_end_game_button_pressed"]
+[connection signal="quitGame" from="MainMenu" to="." method="_on_main_menu_quit_game"]
+[connection signal="startGame" from="MainMenu" to="." method="_on_main_menu_start_game"]

@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://b6un4qijffk7a"]
+
+[ext_resource type="Script" uid="uid://dqe8og2rum57p" path="res://ui/game_ui.gd" id="1_dcmab"]
+[ext_resource type="Texture2D" uid="uid://cd2ghlp00qsec" path="res://resources/menuButton.png" id="2_w46tp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5vpjl"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_dcmab"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_7hrjk"]
+font_size = 64
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pylni"]
+atlas = ExtResource("2_w46tp")
+region = Rect2(12, 46, 104, 35)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3vkek"]
+font_color = Color(0.16206557, 0.1620656, 0.16206557, 1)
+
+[node name="GameUI" type="Control" unique_id=74351766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dcmab")
+
+[node name="PlayerScore" type="Label" parent="." unique_id=1012513037]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 17.0
+offset_right = 538.0
+offset_bottom = 105.0
+text = "0"
+label_settings = SubResource("LabelSettings_5vpjl")
+
+[node name="AIScore" type="Label" parent="." unique_id=988767458]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 18.0
+offset_right = 660.0
+offset_bottom = 106.0
+text = "0"
+label_settings = SubResource("LabelSettings_dcmab")
+
+[node name="GameOverUI" type="Control" parent="." unique_id=2094326170]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameOverLabel" type="Label" parent="GameOverUI" unique_id=686472063]
+layout_mode = 0
+offset_left = 391.0
+offset_top = 219.0
+offset_right = 757.0
+offset_bottom = 307.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_7hrjk")
+
+[node name="GameOverLabel2" type="Label" parent="GameOverUI" unique_id=1911331118]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 299.0
+offset_right = 577.0
+offset_bottom = 387.0
+text = "YOU"
+label_settings = SubResource("LabelSettings_7hrjk")
+
+[node name="GameResultLabel" type="Label" parent="GameOverUI" unique_id=64123142]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 299.0
+offset_right = 739.0
+offset_bottom = 387.0
+text = "WIN"
+label_settings = SubResource("LabelSettings_7hrjk")
+
+[node name="GameOverButton" type="Button" parent="GameOverUI" unique_id=436987556]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 390.0
+offset_right = 633.0
+offset_bottom = 433.0
+icon = SubResource("AtlasTexture_pylni")
+
+[node name="Label" type="Label" parent="GameOverUI/GameOverButton" unique_id=557126968]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 105.0
+offset_bottom = 33.0
+text = "MAIN MENU"
+label_settings = SubResource("LabelSettings_3vkek")
+
+[connection signal="pressed" from="GameOverUI/GameOverButton" to="." method="_on_game_over_button_pressed"]

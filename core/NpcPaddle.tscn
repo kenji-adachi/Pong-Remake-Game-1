@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cyd2uq3aw88kk"]
+
+[ext_resource type="Script" uid="uid://bavmgy6jbtttv" path="res://core/npc_paddle.gd" id="1_h8khh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxq3l"]
+size = Vector2(20, 100)
+
+[node name="NpcPaddle" type="CharacterBody2D" unique_id=1802052281]
+collision_layer = 2
+script = ExtResource("1_h8khh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2013278072]
+position = Vector2(10, 50)
+shape = SubResource("RectangleShape2D_jxq3l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=875215426]
+offset_right = 20.0
+offset_bottom = 100.0
+color = Color(0.8784314, 0.8784314, 0.8784314, 1)
